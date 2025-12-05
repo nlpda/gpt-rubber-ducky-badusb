@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>P4wnP1 A.L.O.A. ChatGPT Assistant</title>
+    <style>
+        body { font-family: sans-serif; }
+        #output {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            padding: 10px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>P4wnP1 A.L.O.A. ChatGPT Assistant</h1>
+    <form id="command-form">
+        <label for="command">Enter your command:</label><br>
+        <input type="text" id="command" name="command" size="50"><br><br>
+        <input type="submit" value="Run Command">
+    </form>
+    <h2>Output</h2>
+    <div id="output">
+        Assistant output will appear here...
+    </div>
+
+    <script>
+        document.getElementById('command-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const command = document.getElementById('command').value;
+            const outputDiv = document.getElementById('output');
+            outputDiv.textContent = 'Running command...';
+
+            fetch('/run', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ command: command }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.output) {
+                    outputDiv.textContent = data.output;
+                } else if (data.error) {
+                    outputDiv.textContent = 'Error: ' + data.error;
+                }
+            })
+            .catch((error) => {
+                outputDiv.textContent = 'An error occurred: ' + error;
+            });
+        });
+    </script>
+</body>
+</html>
